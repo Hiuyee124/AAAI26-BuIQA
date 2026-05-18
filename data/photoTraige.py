@@ -61,8 +61,6 @@ class PhotoTraigeDataset(BurstDataset):
             data = json.load(file)
         for burst in data:
             lenth = burst["SERIES_SIZE"]
-            # if lenth is not 2:
-            #     continue
             name = burst["SERIES_ID"]
             burst_name = str(name).zfill(6)
             if burst_name not in self.name_list:
@@ -96,12 +94,5 @@ class PhotoTraigeDataset(BurstDataset):
             bursts.append(img)
         return torch.stack(bursts, dim=0)
         
-
-if __name__ == '__main__':
-    json_path = "/mnt/disk10T/home/liangxiaoye/grad_proj/dataset/Photo-Triage/train_val/score.json"
-    data_path = "/mnt/disk10T/home/liangxiaoye/grad_proj/dataset/Photo-Triage/train_val/train_val_imgs"
-    dataloader = PhotoTraigeDataset(data_path,json_path) 
-    for (image,gt) in dataloader:
-        pass
 
 

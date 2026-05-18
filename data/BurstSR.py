@@ -230,11 +230,5 @@ class BurstSRDataset(BurstDataset):
     #     pass
     
 
-if __name__ == '__main__':
-    json_path = "/mnt/disk10T/home/liangxiaoye/grad_proj/code/EBSR-main/result_EBSR.json"
-    data_path = "/mnt/disk10T/home/liangxiaoye/grad_proj/dataset/dataset/burstSR"
-    dataloader = BurstSRDataset(data_path,json_path) 
-    for (image,gt,rank) in dataloader:
-        pass
 
 

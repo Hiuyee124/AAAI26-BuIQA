@@ -111,11 +111,6 @@ class BurstDataset(torch.utils.data.Dataset):
 
         return burst, info
 
-if __name__ == '__main__':
-    json_path = "/mnt/disk10T/home/liangxiaoye/grad_proj/code/BPA/result_BPA.json"
-    data_path = "/mnt/disk10T/home/liangxiaoye/grad_proj/dataset/HDR/8item/noisy_png"
-    dataloader = BurstDataset(data_path,json_path) 
-    for (image,gt) in dataloader:
-        pass
+
 
 

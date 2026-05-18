@@ -10,24 +10,10 @@ from .base import BurstDataset
 import itertools
 
 def custom_normalization(input_data, threshold=0.11):
-    """
-    对输入数据进行自定义分段归一化处理，支持数组或字典输入
-    
-    参数:
-    input_data (list/dict): 输入数据，可以是数组或字典
-    threshold (float): 阈值，用于判断何时需要重新归一化
-    
-    返回:
-    list: 处理后的分数数组
-    int: 标记是否进行了重新归一化(1表示进行了，0表示未进行)
-    """
-    # 判断输入类型并提取值和原始顺序
     if isinstance(input_data, dict):
-        # 字典输入：记录原始键顺序
         original_keys = list(input_data.keys())
         values = list(input_data.values())
     elif isinstance(input_data, list):
-        # 数组输入：记录原始索引作为键
         original_keys = list(range(len(input_data)))
         values = input_data.copy()
     else:

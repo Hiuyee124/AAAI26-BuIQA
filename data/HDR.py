@@ -51,8 +51,6 @@ class HDRDataset(BurstDataset):
         with open(self.score_path, "r") as file:
             data = json.load(file)
         for name in self.name_list:
-            if name == '0272_20160521_145117_858':
-                continue
             score = []
             idx = [0]
             try:

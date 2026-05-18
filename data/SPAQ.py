@@ -42,9 +42,6 @@ class SPAQDataset(BurstDataset):
         with open(self.score_path, "r") as file:
             data = json.load(file)
         for burst in data:
-            
-            # if lenth is not 2:
-            #     continue
             name = burst
             if name not in os.listdir(self.image_path):
                 continue
